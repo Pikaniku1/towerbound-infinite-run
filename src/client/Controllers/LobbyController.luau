@@ -1,0 +1,103 @@
+--!strict
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local RemoteNames = require(Shared:WaitForChild("Remotes"):WaitForChild("RemoteNames"))
+
+local LobbyController = {}
+
+local function waitForRemotes(): Folder
+    return ReplicatedStorage:WaitForChild("Remotes")
+end
+
+local function createLobbyGui(onPing: () -> ())
+    local player = Players.LocalPlayer
+    local playerGui = player:WaitForChild("PlayerGui")
+
+    local screenGui = Instance.new("ScreenGui")
+    screenGui.Name = "LobbyTestGui"
+    screenGui.ResetOnSpawn = false
+    screenGui.Parent = playerGui
+
+    local frame = Instance.new("Frame")
+    frame.Name = "Panel"
+    frame.AnchorPoint = Vector2.new(0.5, 1)
+    frame.Position = UDim2.new(0.5, 0, 1, -24)
+    frame.Size = UDim2.new(0, 360, 0, 120)
+    frame.BackgroundColor3 = Color3.fromRGB(28, 31, 40)
+    frame.BorderSizePixel = 0
+    frame.Parent = screenGui
+
+    local title = Instance.new("TextLabel")
+    title.Name = "Title"
+    title.Size = UDim2.new(1, -24, 0, 32)
+    title.Position = UDim2.new(0, 12, 0, 10)
+    title.BackgroundTransparency = 1
+    title.TextXAlignment = Enum.TextXAlignment.Left
+    title.Font = Enum.Font.GothamBold
+    title.TextSize = 18
+    title.TextColor3 = Color3.fromRGB(255, 255, 255)
+    title.Text = "Towerbound Lobby (Tes)"
+    title.Parent = frame
+
+    local status = Instance.new("TextLabel")
+    status.Name = "Status"
+    status.Size = UDim2.new(1, -24, 0, 28)
+    status.Position = UDim2.new(0, 12, 0, 42)
+    status.BackgroundTransparency = 1
+    status.TextXAlignment = Enum.TextXAlignment.Left
+    status.TextWrapped = true
+    status.Font = Enum.Font.Gotham
+    status.TextSize = 14
+    status.TextColor3 = Color3.fromRGB(220, 220, 220)
+    status.Text = "Tekan tombol untuk tes koneksi client -> server."
+    status.Parent = frame
+
+    local button = Instance.new("TextButton")
+    button.Name = "PingButton"
+    button.Size = UDim2.new(1, -24, 0, 34)
+    button.Position = UDim2.new(0, 12, 0, 76)
+    button.BackgroundColor3 = Color3.fromRGB(72, 120, 255)
+    button.BorderSizePixel = 0
+    button.Font = Enum.Font.GothamBold
+    button.TextSize = 14
+    button.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button.Text = "Tes Koneksi Lobby"
+    button.Parent = frame
+
+    button.Activated:Connect(onPing)
+
+    return status
+end
+
+function LobbyController.init()
+    local remotesFolder = waitForRemotes()
+    local request = remotesFolder:WaitForChild(RemoteNames.LobbyStatusRequest) :: RemoteEvent
+    local response = remotesFolder:WaitForChild(RemoteNames.LobbyStatusResponse) :: RemoteEvent
+
+    local statusLabel: TextLabel? = nil
+
+    local function sendPing()
+        if statusLabel then
+            statusLabel.Text = "Mengirim permintaan ke server..."
+        end
+        request:FireServer("Ping")
+    end
+
+    statusLabel = createLobbyGui(sendPing)
+
+    response.OnClientEvent:Connect(function(message: unknown)
+        if typeof(message) ~= "string" then
+            return
+        end
+        if statusLabel then
+            statusLabel.Text = message
+        end
+        print("[LobbyController] Server response:", message)
+    end)
+
+    print("[LobbyController] Ready")
+end
+
+return LobbyController

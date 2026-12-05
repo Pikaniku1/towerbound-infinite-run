@@ -1,6 +1,8 @@
 --!strict
 -- Names only: server code must create and validate the actual remotes.
 local RemoteNames = {
+    LobbyStatusRequest = "LobbyStatusRequest",
+    LobbyStatusResponse = "LobbyStatusResponse",
     RequestPartyUpdate = "RequestPartyUpdate",
     RequestRecruitment = "RequestRecruitment",
     RequestMissionStart = "RequestMissionStart",

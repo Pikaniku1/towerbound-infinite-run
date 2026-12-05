@@ -52,6 +52,19 @@ _Tempel screenshot di sini:_
 
 _Tempel screenshot di sini:_
 
+## 4) Milestone 1 - Lobby bootstrap (client -> server)
+- [ ] Saat Play, muncul GUI "Towerbound Lobby (Tes)" dengan tombol "Tes Koneksi Lobby"
+- [ ] Klik tombol menampilkan status mengirim permintaan
+- [ ] Server membalas pesan lobby (nama player + jumlah pemain aktif)
+- [ ] Output menampilkan log `[LobbyService] Lobby ping from ...`
+- [ ] Output menampilkan log `[LobbyController] Server response: ...`
+
+**Screenshot (wajib):**
+- [ ] Screenshot GUI lobby di Play test
+- [ ] Screenshot Output log request/response lobby
+
+_Tempel screenshot di sini:_
+
 ## Catatan masalah
 - Error/peringatan:
 - Penyebab dugaan:
