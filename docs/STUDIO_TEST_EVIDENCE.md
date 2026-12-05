@@ -46,26 +46,29 @@ _Tempel screenshot di sini:_
 - [ ] Play (F5) berjalan tanpa error merah yang tidak diharapkan
 - [ ] Output menampilkan log server: `Hello world, from server!`
 - [ ] Output menampilkan log client: `Hello world, from client!`
-
+![alt text](image.png)
 **Screenshot (opsional tapi disarankan):**
 - [ ] Screenshot Play test + Output
 
 _Tempel screenshot di sini:_
-
-## 4) Milestone 1 - Lobby bootstrap (client -> server)
-- [ ] Saat Play, muncul GUI "Towerbound Lobby (Tes)" dengan tombol "Tes Koneksi Lobby"
-- [ ] Klik tombol menampilkan status mengirim permintaan
-- [ ] Server membalas pesan lobby (nama player + jumlah pemain aktif)
-- [ ] Output menampilkan log `[LobbyService] Lobby ping from ...`
-- [ ] Output menampilkan log `[LobbyController] Server response: ...`
-
-**Screenshot (wajib):**
-- [ ] Screenshot GUI lobby di Play test
-- [ ] Screenshot Output log request/response lobby
-
-_Tempel screenshot di sini:_
+![alt text](image-1.png)
+terdapat tulisan : " ContentId: rbxassetid://203785492 failed due to: Asset type does not match requested type  -  Studio"
 
 ## Catatan masalah
 - Error/peringatan:
 - Penyebab dugaan:
 - Tindakan lanjut:
+
+
+Output dari roblox studio saat testing :
+  06:23:02.291  Hello world, from server!  -  Server - Server:1
+  06:23:02.295  [LobbyService] Ready  -  Server - LobbyService:31
+  06:23:02.295  [Server] Towerbound: Infinite Run bootstrap complete  -  Server - Server:14
+  06:23:02.683  [LobbyService] Player joined lobby: Pikaniku (1042777045)  -  Server - LobbyService:28
+  06:23:02.768  Hello world, from client!  -  Client - Client:1
+  06:23:02.772  [LobbyController] Ready  -  Client - LobbyController:100
+  06:23:12.240  ContentId: rbxassetid://203785492 failed due to: Asset type does not match requested type  -  Studio
+  06:25:28.952  [LobbyService] Lobby ping from Pikaniku (1042777045)  -  Server - LobbyService:23
+  06:25:28.984  [LobbyController] Server response: Lobby siap. Selamat datang, Pikaniku! (Pemain aktif: 1)  -  Client - LobbyController:97
+  06:25:38.749  [LobbyService] Lobby ping from Pikaniku (1042777045)  -  Server - LobbyService:23
+  06:25:38.783  [LobbyController] Server response: Lobby siap. Selamat datang, Pikaniku! (Pemain aktif: 1)  -  Client - LobbyController:97
