@@ -15,7 +15,7 @@ function LobbyService.init(remotes)
             return
         end
 
-        local message = ("Lobby siap. Selamat datang, %s! (Pemain aktif: %d)"):format(
+        local message = ("Lobby ready. Welcome, %s! (Active players: %d)"):format(
             player.DisplayName,
             #Players:GetPlayers()
         )

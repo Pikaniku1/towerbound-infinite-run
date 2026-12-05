@@ -38,7 +38,7 @@ local function createLobbyGui(onPing: () -> ())
     title.Font = Enum.Font.GothamBold
     title.TextSize = 18
     title.TextColor3 = Color3.fromRGB(255, 255, 255)
-    title.Text = "Towerbound Lobby (Tes)"
+    title.Text = "Towerbound Lobby (Test)"
     title.Parent = frame
 
     local status = Instance.new("TextLabel")
@@ -51,7 +51,7 @@ local function createLobbyGui(onPing: () -> ())
     status.Font = Enum.Font.Gotham
     status.TextSize = 14
     status.TextColor3 = Color3.fromRGB(220, 220, 220)
-    status.Text = "Tekan tombol untuk tes koneksi client -> server."
+    status.Text = "Press the button to test the client -> server connection."
     status.Parent = frame
 
     local button = Instance.new("TextButton")
@@ -63,7 +63,7 @@ local function createLobbyGui(onPing: () -> ())
     button.Font = Enum.Font.GothamBold
     button.TextSize = 14
     button.TextColor3 = Color3.fromRGB(255, 255, 255)
-    button.Text = "Tes Koneksi Lobby"
+    button.Text = "Test Lobby Connection"
     button.Parent = frame
 
     button.Activated:Connect(onPing)
@@ -80,7 +80,7 @@ function LobbyController.init()
 
     local function sendPing()
         if statusLabel then
-            statusLabel.Text = "Mengirim permintaan ke server..."
+            statusLabel.Text = "Sending request to server..."
         end
         request:FireServer("Ping")
     end
