@@ -2,9 +2,9 @@
 
 ## Status
 - **Complete (code):** Yes
-- **Studio/manual test:** Not run (user to test)
+- **Studio/manual test:** Partial (portal interaction confirmed by user log; GUI dismiss fix pending retest)
 - **Date:** 2026-12-06
-- **Related commits:** (pending commit)
+- **Related commits:** `e4a55e0`, `2b63b26`
 
 ## Goal
 Add a minimal lobby shell interaction: a Mission Portal in the lobby that the player can interact with, with server-side validation.
@@ -31,28 +31,38 @@ Add a minimal lobby shell interaction: a Mission Portal in the lobby that the pl
 - Shared types/config/remotes: no new remote names (reused `LobbyStatusRequest/Response`).
 
 ## Test plan (Studio/manual)
+- [x] User confirmed portal interaction path works (see evidence log).
 - [ ] Run `rojo serve` and connect Studio plugin.
 - [ ] Play (F5): confirm lobby GUI still appears.
 - [ ] Confirm `MissionPortal` appears in Workspace.
 - [ ] Walk close to portal and trigger ProximityPrompt.
 - [ ] Confirm Output shows `[LobbyService] Portal interaction from ...`
 - [ ] Confirm GUI shows portal acknowledgement message.
-- [ ] Confirm normal "Test Lobby Connection" button still works.
+- [ ] Confirm normal "Test Lobby Connection" button dismisses the GUI immediately after one click.
 
 ## Evidence
-Paste user-provided Studio Output logs and screenshot references here.
+User-provided Studio Output logs and screenshot reference:
+
+![alt text](image.png)
 
 ```text
-(paste Output logs here)
+06:54:29.066  [LobbyService] Portal interaction from Pikaniku (1042777045)  -  Server - LobbyService:79
+06:54:29.099  [LobbyController] Server response: Portal acknowledged, Pikaniku. Mission system is not available yet (Milestone 2 lobby shell).  -  Client - LobbyController:121
 ```
 
 ## Result
-- What passed:
-- What failed:
-- Follow-up / next milestone:
+- What passed: Portal prompt interaction reached server and server returned validated response (confirmed by user log).
+- What failed: Lobby test GUI did not dismiss after clicking the button (user complaint).
+- Follow-up / next milestone: Retest GUI dismiss fix in Studio; then proceed to next lobby/mission milestone.
 
+## AFTER REVIEW / REVISION
 
-AFTER REVIEW
---> REVISION
-![alt text](image.png)
-我在 Roblox Studio 中按下测试按钮后，进入游戏服务器，Towerbound 大厅（测试）的 UI/UX 界面出现，但当我点击图标时，它不会消失。请问有什么方法可以解决这个问题，让我点击一次后它就能立即消失？
+### User complaint
+- After pressing the test button in Roblox Studio and entering the game, the Towerbound lobby (Test) UI appeared, but clicking the icon/button did not make it disappear immediately.
+
+### Fix applied
+- `src/client/Controllers/LobbyController.luau`: hide the lobby test `ScreenGui` immediately after the button is clicked (`lobbyGui.Enabled = false`) while still sending the request.
+- Commit: `2b63b26`
+
+### Retest needed
+- [ ] User retest in Studio: click "Test Lobby Connection" once and confirm the GUI disappears immediately.
