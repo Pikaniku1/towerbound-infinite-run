@@ -87,6 +87,30 @@ function LobbyController.init()
 
     statusLabel = createLobbyGui(sendPing)
 
+    local function sendPortalInteract()
+        if statusLabel then
+            statusLabel.Text = "Contacting server about portal..."
+        end
+        request:FireServer("PortalInteract")
+    end
+
+    task.spawn(function()
+        local portal = workspace:WaitForChild("MissionPortal", 10)
+        if not portal then
+            warn("[LobbyController] MissionPortal not found in workspace")
+            return
+        end
+        local prompt = portal:FindFirstChildWhichIsA("ProximityPrompt", true)
+        if not prompt then
+            warn("[LobbyController] Portal prompt not found")
+            return
+        end
+        prompt.Triggered:Connect(function()
+            sendPortalInteract()
+        end)
+        print("[LobbyController] Portal prompt connected")
+    end)
+
     response.OnClientEvent:Connect(function(message: unknown)
         if typeof(message) ~= "string" then
             return
