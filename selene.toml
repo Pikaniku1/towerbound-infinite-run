@@ -1,0 +1,4 @@
+std = "roblox"
+[config]
+# Keep linting strict but avoid noisy stylistic rules during the first prototype.
+# Add project-specific rules after the initial vertical slice is stable.
