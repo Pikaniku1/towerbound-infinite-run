@@ -11,7 +11,7 @@ local function waitForRemotes(): Folder
     return ReplicatedStorage:WaitForChild("Remotes")
 end
 
-local function createLobbyGui(onPing: () -> ()): (TextLabel, ScreenGui)
+local function createLobbyGui(onPing: () -> ()): (TextLabel, Frame, ScreenGui)
     local player = Players.LocalPlayer
     local playerGui = player:WaitForChild("PlayerGui")
 
@@ -66,9 +66,25 @@ local function createLobbyGui(onPing: () -> ()): (TextLabel, ScreenGui)
     button.Text = "Test Lobby Connection"
     button.Parent = frame
 
+    local toast = Instance.new("TextLabel")
+    toast.Name = "Toast"
+    toast.AnchorPoint = Vector2.new(0.5, 0)
+    toast.Position = UDim2.new(0.5, 0, 0, 24)
+    toast.Size = UDim2.fromOffset(520, 40)
+    toast.BackgroundColor3 = Color3.fromRGB(20, 20, 24)
+    toast.BackgroundTransparency = 0.15
+    toast.BorderSizePixel = 0
+    toast.Font = Enum.Font.Gotham
+    toast.TextSize = 15
+    toast.TextColor3 = Color3.fromRGB(255, 255, 255)
+    toast.TextWrapped = true
+    toast.Text = ""
+    toast.Visible = false
+    toast.Parent = screenGui
+
     button.Activated:Connect(onPing)
 
-    return status, screenGui
+    return toast, frame, screenGui
 end
 
 function LobbyController.init()
@@ -76,25 +92,28 @@ function LobbyController.init()
     local request = remotesFolder:WaitForChild(RemoteNames.LobbyStatusRequest) :: RemoteEvent
     local response = remotesFolder:WaitForChild(RemoteNames.LobbyStatusResponse) :: RemoteEvent
 
-    local statusLabel: TextLabel? = nil
-    local lobbyGui: ScreenGui? = nil
+    local toastLabel: TextLabel? = nil
+    local panel: Frame? = nil
 
-    local function sendPing()
-        if statusLabel then
-            statusLabel.Text = "Sending request to server..."
-        end
-        request:FireServer("Ping")
-        if lobbyGui then
-            lobbyGui.Enabled = false
+    local function showToast(message: string)
+        if toastLabel then
+            toastLabel.Text = message
+            toastLabel.Visible = true
         end
     end
 
-    statusLabel, lobbyGui = createLobbyGui(sendPing)
+    local function sendPing()
+        showToast("Sending request to server...")
+        request:FireServer("Ping")
+        if panel then
+            panel.Visible = false
+        end
+    end
+
+    toastLabel, panel = createLobbyGui(sendPing)
 
     local function sendPortalInteract()
-        if statusLabel then
-            statusLabel.Text = "Contacting server about portal..."
-        end
+        showToast("Contacting server about portal...")
         request:FireServer("PortalInteract")
     end
 
@@ -119,9 +138,7 @@ function LobbyController.init()
         if typeof(message) ~= "string" then
             return
         end
-        if statusLabel then
-            statusLabel.Text = message
-        end
+        showToast(message)
         print("[LobbyController] Server response:", message)
     end)
 
