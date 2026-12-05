@@ -124,13 +124,19 @@ function LobbyController.init()
 
     toastLabel, panel = createLobbyGui(sendPing)
 
+    local lastPortalRequestAt = 0
     local function sendPortalInteract()
+        local now = os.clock()
+        if now - lastPortalRequestAt < 1 then
+            return
+        end
+        lastPortalRequestAt = now
         showToast("Contacting server about portal...")
         request:FireServer("PortalInteract")
     end
 
     task.spawn(function()
-        local portal = workspace:WaitForChild("MissionPortal", 10)
+        local portal = workspace:WaitForChild("MissionPortal", 30)
         if not portal then
             warn("[LobbyController] MissionPortal not found in workspace")
             return
@@ -144,6 +150,16 @@ function LobbyController.init()
             sendPortalInteract()
         end)
         print("[LobbyController] Portal prompt connected")
+    end)
+
+    local ProximityPromptService = game:GetService("ProximityPromptService")
+    ProximityPromptService.PromptTriggered:Connect(function(prompt, playerWhoTriggered)
+        if playerWhoTriggered ~= Players.LocalPlayer then
+            return
+        end
+        if prompt.Name == "PortalPrompt" then
+            sendPortalInteract()
+        end
     end)
 
     response.OnClientEvent:Connect(function(message: unknown)
