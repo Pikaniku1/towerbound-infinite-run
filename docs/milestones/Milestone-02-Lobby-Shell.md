@@ -50,3 +50,9 @@ Paste user-provided Studio Output logs and screenshot references here.
 - What passed:
 - What failed:
 - Follow-up / next milestone:
+
+
+AFTER REVIEW
+--> REVISION
+![alt text](image.png)
+我在 Roblox Studio 中按下测试按钮后，进入游戏服务器，Towerbound 大厅（测试）的 UI/UX 界面出现，但当我点击图标时，它不会消失。请问有什么方法可以解决这个问题，让我点击一次后它就能立即消失？

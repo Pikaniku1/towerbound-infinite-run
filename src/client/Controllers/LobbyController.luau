@@ -11,7 +11,7 @@ local function waitForRemotes(): Folder
     return ReplicatedStorage:WaitForChild("Remotes")
 end
 
-local function createLobbyGui(onPing: () -> ())
+local function createLobbyGui(onPing: () -> ()): (TextLabel, ScreenGui)
     local player = Players.LocalPlayer
     local playerGui = player:WaitForChild("PlayerGui")
 
@@ -68,7 +68,7 @@ local function createLobbyGui(onPing: () -> ())
 
     button.Activated:Connect(onPing)
 
-    return status
+    return status, screenGui
 end
 
 function LobbyController.init()
@@ -77,15 +77,19 @@ function LobbyController.init()
     local response = remotesFolder:WaitForChild(RemoteNames.LobbyStatusResponse) :: RemoteEvent
 
     local statusLabel: TextLabel? = nil
+    local lobbyGui: ScreenGui? = nil
 
     local function sendPing()
         if statusLabel then
             statusLabel.Text = "Sending request to server..."
         end
         request:FireServer("Ping")
+        if lobbyGui then
+            lobbyGui.Enabled = false
+        end
     end
 
-    statusLabel = createLobbyGui(sendPing)
+    statusLabel, lobbyGui = createLobbyGui(sendPing)
 
     local function sendPortalInteract()
         if statusLabel then
