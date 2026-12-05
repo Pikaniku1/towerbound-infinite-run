@@ -24,7 +24,7 @@ local function createLobbyGui(onPing: () -> ())
     frame.Name = "Panel"
     frame.AnchorPoint = Vector2.new(0.5, 1)
     frame.Position = UDim2.new(0.5, 0, 1, -24)
-    frame.Size = UDim2.new(0, 360, 0, 120)
+    frame.Size = UDim2.fromOffset(360, 120)
     frame.BackgroundColor3 = Color3.fromRGB(28, 31, 40)
     frame.BorderSizePixel = 0
     frame.Parent = screenGui
@@ -32,7 +32,7 @@ local function createLobbyGui(onPing: () -> ())
     local title = Instance.new("TextLabel")
     title.Name = "Title"
     title.Size = UDim2.new(1, -24, 0, 32)
-    title.Position = UDim2.new(0, 12, 0, 10)
+    title.Position = UDim2.fromOffset(12, 10)
     title.BackgroundTransparency = 1
     title.TextXAlignment = Enum.TextXAlignment.Left
     title.Font = Enum.Font.GothamBold
@@ -44,7 +44,7 @@ local function createLobbyGui(onPing: () -> ())
     local status = Instance.new("TextLabel")
     status.Name = "Status"
     status.Size = UDim2.new(1, -24, 0, 28)
-    status.Position = UDim2.new(0, 12, 0, 42)
+    status.Position = UDim2.fromOffset(12, 42)
     status.BackgroundTransparency = 1
     status.TextXAlignment = Enum.TextXAlignment.Left
     status.TextWrapped = true
@@ -57,7 +57,7 @@ local function createLobbyGui(onPing: () -> ())
     local button = Instance.new("TextButton")
     button.Name = "PingButton"
     button.Size = UDim2.new(1, -24, 0, 34)
-    button.Position = UDim2.new(0, 12, 0, 76)
+    button.Position = UDim2.fromOffset(12, 76)
     button.BackgroundColor3 = Color3.fromRGB(72, 120, 255)
     button.BorderSizePixel = 0
     button.Font = Enum.Font.GothamBold
