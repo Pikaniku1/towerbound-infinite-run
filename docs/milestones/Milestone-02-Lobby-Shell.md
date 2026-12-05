@@ -2,9 +2,9 @@
 
 ## Status
 - **Complete (code):** Yes
-- **Studio/manual test:** Partial (portal interaction confirmed by user log; GUI dismiss fix pending retest)
+- **Studio/manual test:** Partial (portal interaction confirmed by user log; fixes pending retest)
 - **Date:** 2026-12-06
-- **Related commits:** `e4a55e0`, `2b63b26`
+- **Related commits:** `e4a55e0`, `2b63b26`, `62dfdcd`
 
 ## Goal
 Add a minimal lobby shell interaction: a Mission Portal in the lobby that the player can interact with, with server-side validation.
@@ -16,7 +16,7 @@ Add a minimal lobby shell interaction: a Mission Portal in the lobby that the pl
 - Reuses existing lobby remote channel (no new remote instances).
 
 ## Out of scope
-- Mission teleport/loading
+- Mission teleport/loading to a separate place
 - Combat, heroes, party, gacha, rewards
 - Data persistence
 
@@ -27,18 +27,14 @@ Add a minimal lobby shell interaction: a Mission Portal in the lobby that the pl
 
 ## Implementation notes
 - Server-authoritative rules: server validates action name and checks player distance to portal before accepting interaction.
-- Client/UI changes: existing lobby GUI shows portal response; ProximityPrompt triggers request.
+- Client/UI changes: test panel hides on button click; server feedback shown as a short auto-hide toast.
 - Shared types/config/remotes: no new remote names (reused `LobbyStatusRequest/Response`).
 
 ## Test plan (Studio/manual)
 - [x] User confirmed portal interaction path works (see evidence log).
-- [ ] Run `rojo serve` and connect Studio plugin.
-- [ ] Play (F5): confirm lobby GUI still appears.
-- [ ] Confirm `MissionPortal` appears in Workspace.
-- [ ] Walk close to portal and trigger ProximityPrompt.
-- [ ] Confirm Output shows `[LobbyService] Portal interaction from ...`
-- [ ] Confirm GUI shows portal acknowledgement message.
-- [ ] Confirm normal "Test Lobby Connection" button dismisses the GUI immediately after one click.
+- [ ] Click "Test Lobby Connection" once and confirm the panel disappears immediately.
+- [ ] Trigger portal and confirm teleport + short toast feedback.
+- [ ] Confirm toast disappears automatically after a few seconds.
 
 ## Evidence
 User-provided Studio Output logs and screenshot reference:
@@ -52,17 +48,24 @@ User-provided Studio Output logs and screenshot reference:
 
 ## Result
 - What passed: Portal prompt interaction reached server and server returned validated response (confirmed by user log).
-- What failed: Lobby test GUI did not dismiss after clicking the button (user complaint).
-- Follow-up / next milestone: Retest GUI dismiss fix in Studio; then proceed to next lobby/mission milestone.
+- What failed: (1) test UI did not dismiss on click; (2) portal gave no visible reaction / no mission entry; (3) toast text stayed on screen permanently.
+- Follow-up / next milestone: Retest fixes in Studio; then proceed to next lobby/mission milestone.
 
 ## AFTER REVIEW / REVISION
 
-### User complaint
+### Complaint 1 (resolved)
 - After pressing the test button in Roblox Studio and entering the game, the Towerbound lobby (Test) UI appeared, but clicking the icon/button did not make it disappear immediately.
+- Fix: hide the test panel after button click. Commit: `2b63b26`.
 
-### Fix applied
-- `src/client/Controllers/LobbyController.luau`: hide the lobby test `ScreenGui` immediately after the button is clicked (`lobbyGui.Enabled = false`) while still sending the request.
-- Commit: `2b63b26`
+### Complaint 2 (resolved)
+- Portal had no visible reaction / user wanted portal click to enter mission.
+- Fix: portal interaction now validated server-side, teleports player to mission area, and shows visible toast feedback. Commit: `62dfdcd`.
+
+### Complaint 3 (code fix applied, retest needed)
+- When entering the game, text keeps hovering and blocking the screen permanently.
+- Fix: toast messages now auto-hide after a short duration (default 3 seconds). Commit: (see latest commit)
 
 ### Retest needed
-- [ ] User retest in Studio: click "Test Lobby Connection" once and confirm the GUI disappears immediately.
+- [ ] Click "Test Lobby Connection" once and confirm the panel disappears immediately.
+- [ ] Trigger portal and confirm teleport + short toast feedback.
+- [ ] Confirm toast disappears automatically after a few seconds.

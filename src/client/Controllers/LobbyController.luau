@@ -94,12 +94,24 @@ function LobbyController.init()
 
     local toastLabel: TextLabel? = nil
     local panel: Frame? = nil
+    local toastToken = 0
 
-    local function showToast(message: string)
-        if toastLabel then
-            toastLabel.Text = message
-            toastLabel.Visible = true
+    local function showToast(message: string, durationSeconds: number?)
+        if not toastLabel then
+            return
         end
+
+        toastToken += 1
+        local currentToken = toastToken
+        toastLabel.Text = message
+        toastLabel.Visible = true
+
+        local duration = durationSeconds or 3
+        task.delay(duration, function()
+            if toastLabel and toastToken == currentToken then
+                toastLabel.Visible = false
+            end
+        end)
     end
 
     local function sendPing()
