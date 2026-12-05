@@ -100,6 +100,28 @@ This is the first required integration test. It proves that a file edited in the
 
 **Pass condition:** a saved source edit appears in Studio and the ModuleScript can be required successfully. A successful `rojo serve` command alone is not sufficient evidence.
 
+## Lobby graybox manual test (Task 2)
+
+After Rojo is connected and synced:
+
+1. Press **Play** in Roblox Studio.
+2. Confirm the character spawns at the lobby spawn point (`Lobby/LobbySpawn`).
+3. Confirm you can walk around the lobby without falling through the floor or getting trapped.
+4. Confirm these 3 labeled points of interest are visible:
+   - `MissionBoard`
+   - `RecruitmentPortal`
+   - `HeroRoster`
+5. Walk to each one and activate its ProximityPrompt.
+6. Confirm each interaction shows the correct placeholder message in the HUD toast and in Output.
+7. Confirm the lobby title `TOWERBOUND: INFINITE RUN` is visible.
+8. Check **View → Output** for unexpected errors.
+9. If possible, repeat with a mobile-sized emulator viewport.
+
+Expected placeholder messages:
+- Mission Board: `Mission system coming soon.`
+- Recruitment Portal: `Recruitment system coming soon.`
+- Hero Roster: `Hero roster coming soon.`
+
 ## Daily feature loop
 
 For every feature, use this sequence:

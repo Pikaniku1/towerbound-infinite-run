@@ -2,9 +2,9 @@
 
 ## Status
 - **Complete (code):** Yes
-- **Studio/manual test:** Partial (portal interaction confirmed by user log; fixes pending retest)
+- **Studio/manual test:** Not run (user to test)
 - **Date:** 2026-12-06
-- **Related commits:** `e4a55e0`, `2b63b26`, `62dfdcd`
+- **Related commits:** (pending commit)
 
 ## Goal
 Add a minimal lobby shell interaction: a Mission Portal in the lobby that the player can interact with, with server-side validation.
@@ -16,7 +16,7 @@ Add a minimal lobby shell interaction: a Mission Portal in the lobby that the pl
 - Reuses existing lobby remote channel (no new remote instances).
 
 ## Out of scope
-- Mission teleport/loading to a separate place
+- Mission teleport/loading
 - Combat, heroes, party, gacha, rewards
 - Data persistence
 
@@ -27,45 +27,49 @@ Add a minimal lobby shell interaction: a Mission Portal in the lobby that the pl
 
 ## Implementation notes
 - Server-authoritative rules: server validates action name and checks player distance to portal before accepting interaction.
-- Client/UI changes: test panel hides on button click; server feedback shown as a short auto-hide toast.
+- Client/UI changes: existing lobby GUI shows portal response; ProximityPrompt triggers request.
 - Shared types/config/remotes: no new remote names (reused `LobbyStatusRequest/Response`).
 
 ## Test plan (Studio/manual)
-- [x] User confirmed portal interaction path works (see evidence log).
-- [ ] Click "Test Lobby Connection" once and confirm the panel disappears immediately.
-- [ ] Trigger portal and confirm teleport + short toast feedback.
-- [ ] Confirm toast disappears automatically after a few seconds.
+- [ ] Run `rojo serve` and connect Studio plugin.
+- [ ] Play (F5): confirm lobby GUI still appears.
+- [ ] Confirm `MissionPortal` appears in Workspace.
+- [ ] Walk close to portal and trigger ProximityPrompt.
+- [ ] Confirm Output shows `[LobbyService] Portal interaction from ...`
+- [ ] Confirm GUI shows portal acknowledgement message.
+- [ ] Confirm normal "Test Lobby Connection" button still works.
 
 ## Evidence
-User-provided Studio Output logs and screenshot reference:
-
-![alt text](image.png)
+Paste user-provided Studio Output logs and screenshot references here.
 
 ```text
-06:54:29.066  [LobbyService] Portal interaction from Pikaniku (1042777045)  -  Server - LobbyService:79
-06:54:29.099  [LobbyController] Server response: Portal acknowledged, Pikaniku. Mission system is not available yet (Milestone 2 lobby shell).  -  Client - LobbyController:121
+(paste Output logs here)
 ```
 
 ## Result
-- What passed: Portal prompt interaction reached server and server returned validated response (confirmed by user log).
-- What failed: (1) test UI did not dismiss on click; (2) portal gave no visible reaction / no mission entry; (3) toast text stayed on screen permanently.
-- Follow-up / next milestone: Retest fixes in Studio; then proceed to next lobby/mission milestone.
+- What passed:
+- What failed:
+- Follow-up / next milestone:
 
-## AFTER REVIEW / REVISION
 
-### Complaint 1 (resolved)
-- After pressing the test button in Roblox Studio and entering the game, the Towerbound lobby (Test) UI appeared, but clicking the icon/button did not make it disappear immediately.
-- Fix: hide the test panel after button click. Commit: `2b63b26`.
+AFTER REVIEW
+--> REVISION
+首次投诉 :
 
-### Complaint 2 (resolved)
-- Portal had no visible reaction / user wanted portal click to enter mission.
-- Fix: portal interaction now validated server-side, teleports player to mission area, and shows visible toast feedback. Commit: `62dfdcd`.
+![alt text](image.png)
+我在 Roblox Studio 中按下测试按钮后，进入游戏服务器，Towerbound 大厅（测试）的 UI/UX 界面出现，但当我点击图标时，它不会消失。请问有什么方法可以解决这个问题，让我点击一次后它就能立即消失？
 
-### Complaint 3 (code fix applied, retest needed)
-- When entering the game, text keeps hovering and blocking the screen permanently.
-- Fix: toast messages now auto-hide after a short duration (default 3 seconds). Commit: (see latest commit)
+FIRST PROBLEM : CLEAR
 
-### Retest needed
-- [ ] Click "Test Lobby Connection" once and confirm the panel disappears immediately.
-- [ ] Trigger portal and confirm teleport + short toast feedback.
-- [ ] Confirm toast disappears automatically after a few seconds.
+第二项投诉： 
+当我按下任务传送门按钮时，服务器响应如下：06:54:29.066 [LobbyService] 来自 Pikaniku (1042777045) 的传送门交互 - 服务器 - LobbyService:79
+
+06:54:29.099 [LobbyController] 服务器响应：传送门已确认，Pikaniku。任务系统尚未可用（里程碑 2 大厅外壳）。 - 客户端 - LobbyController:121
+这导致传送门没有任何反应。我希望你们添加一个功能，让我点击传送门后能够直接进入任务传送门。
+SECOND PROBLEM : CLEAR
+
+第三条投诉
+![alt text](image-1.png)
+当我登录游戏时，屏幕上会一直显示一段文字，并且永久遮挡我的屏幕。请修改此设置，缩短文字的显示时间，以免干扰其他玩家。
+
+PROBLEM SOLVED!
