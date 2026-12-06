@@ -174,11 +174,42 @@ local function createLobbyWorld(lobbyFolder: Folder)
     end
 
     local titlePart = getOrCreatePart(lobbyFolder, "LobbyTitle")
-    titlePart.Size = Vector3.new(18, 2, 1)
-    titlePart.Position = Vector3.new(0, 9, -35)
+    titlePart.Size = Vector3.new(12, 1.5, 1)
+    titlePart.Position = Vector3.new(0, 10, -38)
     titlePart.Material = Enum.Material.Neon
     titlePart.Color = Color3.fromRGB(255, 210, 90)
-    addLabel(titlePart, "TOWERBOUND: INFINITE RUN")
+
+    local existingGui = titlePart:FindFirstChild("LabelGui")
+    if existingGui and existingGui:IsA("BillboardGui") then
+        existingGui.Size = UDim2.fromOffset(180, 36)
+        existingGui.StudsOffset = Vector3.new(0, 2, 0)
+        existingGui.AlwaysOnTop = false
+        local existingLabel = existingGui:FindFirstChild("Label")
+        if existingLabel and existingLabel:IsA("TextLabel") then
+            existingLabel.Text = "TOWERBOUND"
+            existingLabel.TextSize = 18
+            existingLabel.TextScaled = false
+        end
+    else
+        local billboard = Instance.new("BillboardGui")
+        billboard.Name = "LabelGui"
+        billboard.Size = UDim2.fromOffset(180, 36)
+        billboard.StudsOffset = Vector3.new(0, 2, 0)
+        billboard.AlwaysOnTop = false
+        billboard.Parent = titlePart
+
+        local label = Instance.new("TextLabel")
+        label.Name = "Label"
+        label.Size = UDim2.fromScale(1, 1)
+        label.BackgroundColor3 = Color3.fromRGB(20, 20, 24)
+        label.BackgroundTransparency = 0.3
+        label.BorderSizePixel = 0
+        label.TextColor3 = Color3.fromRGB(255, 255, 255)
+        label.Font = Enum.Font.GothamBold
+        label.TextSize = 18
+        label.Text = "TOWERBOUND"
+        label.Parent = billboard
+    end
 end
 
 local function createInteractables(lobbyFolder: Folder): { [string]: { part: Part, message: string } }

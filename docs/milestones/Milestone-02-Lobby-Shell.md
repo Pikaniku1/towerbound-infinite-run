@@ -73,3 +73,7 @@ SECOND PROBLEM : CLEAR
 当我登录游戏时，屏幕上会一直显示一段文字，并且永久遮挡我的屏幕。请修改此设置，缩短文字的显示时间，以免干扰其他玩家。
 
 PROBLEM SOLVED!
+
+第四项投诉：
+![alt text](image-2.png)
+对于文本框“towerbound: Infinite Run”，请将文本框水平缩小，整体缩小；然后，对于任务板、招募门户、英雄名册、Towerbound Infinite Run 面板，请将它们放在门户上方！

@@ -30,14 +30,14 @@ local function createLobbyGui(onPing: () -> ()): (TextLabel, Frame)
 
     local title = Instance.new("TextLabel")
     title.Name = "Title"
-    title.AnchorPoint = Vector2.new(0.5, 0)
-    title.Position = UDim2.new(0.5, 0, 0, 16)
-    title.Size = UDim2.fromOffset(420, 44)
+    title.AnchorPoint = Vector2.new(0, 0)
+    title.Position = UDim2.fromOffset(16, 12)
+    title.Size = UDim2.fromOffset(300, 32)
     title.BackgroundColor3 = Color3.fromRGB(20, 20, 24)
-    title.BackgroundTransparency = 0.15
+    title.BackgroundTransparency = 0.25
     title.BorderSizePixel = 0
-    title.Font = Enum.Font.GothamBlack
-    title.TextSize = 24
+    title.Font = Enum.Font.GothamBold
+    title.TextSize = 16
     title.TextColor3 = Color3.fromRGB(255, 225, 120)
     title.Text = "TOWERBOUND: INFINITE RUN"
     title.Parent = screenGui
