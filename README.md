@@ -22,6 +22,7 @@ A Roblox RPG prototype built with **Luau + Roblox Studio + Rojo**. The game take
 │   ├── client/
 │   │   └── Controllers/
 │   ├── server/
+│   │   ├── Builders/          # voxel lobby construction (VoxelKit, Props, HeroFigures, LobbyBuilder)
 │   │   └── Services/
 │   └── shared/
 │       ├── Config/
@@ -100,20 +101,20 @@ This is the first required integration test. It proves that a file edited in the
 
 **Pass condition:** a saved source edit appears in Studio and the ModuleScript can be required successfully. A successful `rojo serve` command alone is not sufficient evidence.
 
-## Lobby graybox manual test (Task 2)
+## Lobby manual test (Task 2 Rework)
 
-After Rojo is connected and synced:
+The lobby is built at runtime by `src/server/Builders/LobbyBuilder.luau` into `Workspace/Lobby`. After Rojo is connected and synced:
 
 1. Press **Play** in Roblox Studio.
-2. Confirm the character spawns at the lobby spawn point (`Lobby/LobbySpawn`).
-3. Confirm you can walk around the lobby without falling through the floor or getting trapped.
-4. Confirm these 3 labeled points of interest are visible:
-   - `MissionBoard`
-   - `RecruitmentPortal`
-   - `HeroRoster`
+2. Confirm the character spawns at the lobby spawn pad (`Lobby/LobbySpawn`) on the central plaza, facing the Mission Board.
+3. Walk around the courtyard: checkered stone floor, walls, pillars, corner towers, gate, banners, torches, paths, and the three points of interest.
+4. Confirm the three labeled points of interest are visible and distinct:
+   - `Lobby/Interactables/MissionBoard` — timber notice board on the north wall.
+   - `Lobby/Interactables/RecruitmentPortal` — stone arch portal with a glowing core on the west wall.
+   - `Lobby/Interactables/HeroRoster` — east gallery with three voxel hero figurines (Vanguard, Ranger, Mage).
 5. Walk to each one and activate its ProximityPrompt.
 6. Confirm each interaction shows the correct placeholder message in the HUD toast and in Output.
-7. Confirm the lobby title `TOWERBOUND: INFINITE RUN` is visible.
+7. Confirm the HUD title `TOWERBOUND / INFINITE RUN` (top-left), the environment badge (top-right), and the connection test button do not overlap each other or the toast.
 8. Check **View → Output** for unexpected errors.
 9. If possible, repeat with a mobile-sized emulator viewport.
 
@@ -121,6 +122,19 @@ Expected placeholder messages:
 - Mission Board: `Mission system coming soon.`
 - Recruitment Portal: `Recruitment system coming soon.`
 - Hero Roster: `Hero roster coming soon.`
+
+## Environment (day/night + weather) manual test
+
+The server owns the environment state and replicates it to all clients. Time cycles every 90 s and weather every 75 s with 8 s cross-fades (config: `src/shared/Config/EnvironmentConfig.luau`; logic: `src/server/Services/EnvironmentService.luau`).
+
+To force states while testing in Studio:
+
+1. Press **Play**.
+2. In **Explorer**, open `Workspace/EnvironmentDebug`.
+3. Set `TimeOverride` to `Morning`, `Noon`, `Evening`, or `Night`. Set it back to `""` to resume the cycle.
+4. Set `WeatherOverride` to `Clear`, `Cloudy`, `Rain`, or `Fog`. `""` resumes the cycle.
+5. Confirm the sky/lighting fades smoothly between states, the HUD environment badge (top-right) updates for all players, and rain particles appear only while `Rain` is active.
+6. Confirm fog/rain never hide the three POIs, paths, or prompts, and that every time/weather combination still allows all three interactions.
 
 ## Daily feature loop
 

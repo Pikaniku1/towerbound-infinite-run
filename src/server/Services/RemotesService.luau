@@ -38,6 +38,7 @@ function RemotesService.init()
     RemotesService.folder = folder
     RemotesService.LobbyStatusRequest = getOrCreateRemoteEvent(folder, RemoteNames.LobbyStatusRequest)
     RemotesService.LobbyStatusResponse = getOrCreateRemoteEvent(folder, RemoteNames.LobbyStatusResponse)
+    RemotesService.EnvironmentStateUpdate = getOrCreateRemoteEvent(folder, RemoteNames.EnvironmentStateUpdate)
 
     return RemotesService
 end

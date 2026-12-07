@@ -3,6 +3,7 @@
 local RemoteNames = {
     LobbyStatusRequest = "LobbyStatusRequest",
     LobbyStatusResponse = "LobbyStatusResponse",
+    EnvironmentStateUpdate = "EnvironmentStateUpdate",
     RequestPartyUpdate = "RequestPartyUpdate",
     RequestRecruitment = "RequestRecruitment",
     RequestMissionStart = "RequestMissionStart",

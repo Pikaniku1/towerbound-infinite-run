@@ -2,7 +2,6 @@
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local RemoteNames = require(Shared:WaitForChild("Remotes"):WaitForChild("RemoteNames"))
@@ -15,102 +14,162 @@ local INTERACTABLES = {
     HeroRoster = "HeroRosterPrompt",
 }
 
-local function waitForRemotes(): Folder
-    return ReplicatedStorage:WaitForChild("Remotes")
+local COLORS = {
+    panel = Color3.fromRGB(24, 29, 42),
+    panelLight = Color3.fromRGB(39, 47, 64),
+    gold = Color3.fromRGB(235, 190, 105),
+    text = Color3.fromRGB(244, 239, 225),
+    muted = Color3.fromRGB(177, 186, 202),
+    blue = Color3.fromRGB(78, 156, 213),
+}
+
+local function addCorner(instance: GuiObject, radius: number)
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, radius)
+    corner.Parent = instance
+end
+
+local function addStroke(instance: GuiObject, color: Color3, thickness: number, transparency: number?)
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = color
+    stroke.Thickness = thickness
+    stroke.Transparency = transparency or 0
+    stroke.Parent = instance
 end
 
 local function createLobbyGui(onPing: () -> ()): (TextLabel, Frame)
-    local player = Players.LocalPlayer
-    local playerGui = player:WaitForChild("PlayerGui")
+    local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
+    local previous = playerGui:FindFirstChild("LobbyHud")
+    if previous then
+        previous:Destroy()
+    end
 
     local screenGui = Instance.new("ScreenGui")
     screenGui.Name = "LobbyHud"
     screenGui.ResetOnSpawn = false
+    screenGui.IgnoreGuiInset = false
+    screenGui.DisplayOrder = 10
     screenGui.Parent = playerGui
+
+    local scale = Instance.new("UIScale")
+    scale.Scale = 1
+    scale.Parent = screenGui
+
+    local titleFrame = Instance.new("Frame")
+    titleFrame.Name = "TitleFrame"
+    titleFrame.Position = UDim2.fromOffset(18, 18)
+    titleFrame.Size = UDim2.fromOffset(310, 58)
+    titleFrame.BackgroundColor3 = COLORS.panel
+    titleFrame.BackgroundTransparency = 0.08
+    titleFrame.BorderSizePixel = 0
+    titleFrame.Parent = screenGui
+    addCorner(titleFrame, 10)
+    addStroke(titleFrame, COLORS.gold, 1.4, 0.12)
 
     local title = Instance.new("TextLabel")
     title.Name = "Title"
-    title.AnchorPoint = Vector2.new(0, 0)
-    title.Position = UDim2.fromOffset(16, 12)
-    title.Size = UDim2.fromOffset(300, 32)
-    title.BackgroundColor3 = Color3.fromRGB(20, 20, 24)
-    title.BackgroundTransparency = 0.25
-    title.BorderSizePixel = 0
-    title.Font = Enum.Font.GothamBold
-    title.TextSize = 16
-    title.TextColor3 = Color3.fromRGB(255, 225, 120)
-    title.Text = "TOWERBOUND: INFINITE RUN"
-    title.Parent = screenGui
+    title.Position = UDim2.fromOffset(14, 7)
+    title.Size = UDim2.new(1, -28, 0, 25)
+    title.BackgroundTransparency = 1
+    title.Font = Enum.Font.GothamBlack
+    title.TextSize = 17
+    title.TextXAlignment = Enum.TextXAlignment.Left
+    title.TextColor3 = COLORS.gold
+    title.Text = "TOWERBOUND"
+    title.Parent = titleFrame
+
+    local subtitle = Instance.new("TextLabel")
+    subtitle.Name = "Subtitle"
+    subtitle.Position = UDim2.fromOffset(14, 32)
+    subtitle.Size = UDim2.new(1, -28, 0, 16)
+    subtitle.BackgroundTransparency = 1
+    subtitle.Font = Enum.Font.GothamMedium
+    subtitle.TextSize = 10
+    subtitle.TextXAlignment = Enum.TextXAlignment.Left
+    subtitle.TextColor3 = COLORS.muted
+    subtitle.Text = "INFINITE RUN  •  TOWER LOBBY"
+    subtitle.Parent = titleFrame
 
     local panel = Instance.new("Frame")
     panel.Name = "Panel"
     panel.AnchorPoint = Vector2.new(0.5, 1)
-    panel.Position = UDim2.new(0.5, 0, 1, -24)
-    panel.Size = UDim2.fromOffset(360, 120)
-    panel.BackgroundColor3 = Color3.fromRGB(28, 31, 40)
+    panel.Position = UDim2.new(0.5, 0, 1, -22)
+    panel.Size = UDim2.fromOffset(390, 118)
+    panel.BackgroundColor3 = COLORS.panel
+    panel.BackgroundTransparency = 0.06
     panel.BorderSizePixel = 0
     panel.Parent = screenGui
+    addCorner(panel, 12)
+    addStroke(panel, COLORS.gold, 1.2, 0.18)
 
     local panelTitle = Instance.new("TextLabel")
     panelTitle.Name = "PanelTitle"
-    panelTitle.Size = UDim2.new(1, -24, 0, 28)
-    panelTitle.Position = UDim2.fromOffset(12, 10)
+    panelTitle.Position = UDim2.fromOffset(16, 12)
+    panelTitle.Size = UDim2.new(1, -32, 0, 22)
     panelTitle.BackgroundTransparency = 1
     panelTitle.TextXAlignment = Enum.TextXAlignment.Left
     panelTitle.Font = Enum.Font.GothamBold
-    panelTitle.TextSize = 18
-    panelTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
-    panelTitle.Text = "Lobby Test"
+    panelTitle.TextSize = 15
+    panelTitle.TextColor3 = COLORS.text
+    panelTitle.Text = "WELCOME, ADVENTURER"
     panelTitle.Parent = panel
 
     local hint = Instance.new("TextLabel")
     hint.Name = "Hint"
-    hint.Size = UDim2.new(1, -24, 0, 36)
-    hint.Position = UDim2.fromOffset(12, 40)
+    hint.Position = UDim2.fromOffset(16, 39)
+    hint.Size = UDim2.new(1, -32, 0, 29)
     hint.BackgroundTransparency = 1
     hint.TextXAlignment = Enum.TextXAlignment.Left
+    hint.TextYAlignment = Enum.TextYAlignment.Top
     hint.TextWrapped = true
     hint.Font = Enum.Font.Gotham
-    hint.TextSize = 14
-    hint.TextColor3 = Color3.fromRGB(220, 220, 220)
-    hint.Text = "Walk to a point of interest and press the prompt, or use this button to test connection."
+    hint.TextSize = 12
+    hint.TextColor3 = COLORS.muted
+    hint.Text = "Explore the tower hall and approach a station to interact."
     hint.Parent = panel
 
     local button = Instance.new("TextButton")
     button.Name = "PingButton"
-    button.Size = UDim2.new(1, -24, 0, 34)
-    button.Position = UDim2.fromOffset(12, 78)
-    button.BackgroundColor3 = Color3.fromRGB(72, 120, 255)
+    button.Position = UDim2.fromOffset(16, 78)
+    button.Size = UDim2.new(1, -32, 0, 28)
+    button.BackgroundColor3 = COLORS.blue
     button.BorderSizePixel = 0
     button.Font = Enum.Font.GothamBold
-    button.TextSize = 14
-    button.TextColor3 = Color3.fromRGB(255, 255, 255)
-    button.Text = "Test Lobby Connection"
+    button.TextSize = 12
+    button.TextColor3 = Color3.new(1, 1, 1)
+    button.Text = "CHECK LOBBY CONNECTION"
+    button.AutoButtonColor = true
     button.Parent = panel
+    addCorner(button, 7)
+    button.Activated:Connect(onPing)
 
     local toast = Instance.new("TextLabel")
     toast.Name = "Toast"
     toast.AnchorPoint = Vector2.new(0.5, 0)
-    toast.Position = UDim2.new(0.5, 0, 0, 72)
-    toast.Size = UDim2.fromOffset(520, 40)
-    toast.BackgroundColor3 = Color3.fromRGB(20, 20, 24)
-    toast.BackgroundTransparency = 0.15
+    toast.Position = UDim2.new(0.5, 0, 0, 88)
+    toast.Size = UDim2.new(0.8, 0, 0, 46)
+    toast.BackgroundColor3 = COLORS.panel
+    toast.BackgroundTransparency = 0.04
     toast.BorderSizePixel = 0
-    toast.Font = Enum.Font.Gotham
-    toast.TextSize = 15
-    toast.TextColor3 = Color3.fromRGB(255, 255, 255)
+    toast.Font = Enum.Font.GothamMedium
+    toast.TextSize = 14
+    toast.TextColor3 = COLORS.text
     toast.TextWrapped = true
-    toast.Text = ""
     toast.Visible = false
     toast.Parent = screenGui
+    addCorner(toast, 9)
+    addStroke(toast, COLORS.gold, 1.2, 0.15)
 
-    button.Activated:Connect(onPing)
+    local toastConstraint = Instance.new("UISizeConstraint")
+    toastConstraint.MinSize = Vector2.new(240, 46)
+    toastConstraint.MaxSize = Vector2.new(520, 46)
+    toastConstraint.Parent = toast
 
     return toast, panel
 end
 
 function LobbyController.init()
-    local remotesFolder = waitForRemotes()
+    local remotesFolder = ReplicatedStorage:WaitForChild("Remotes")
     local request = remotesFolder:WaitForChild(RemoteNames.LobbyStatusRequest) :: RemoteEvent
     local response = remotesFolder:WaitForChild(RemoteNames.LobbyStatusResponse) :: RemoteEvent
 
@@ -129,8 +188,7 @@ function LobbyController.init()
         toastLabel.Text = message
         toastLabel.Visible = true
 
-        local duration = durationSeconds or 3
-        task.delay(duration, function()
+        task.delay(durationSeconds or 3, function()
             if toastLabel and toastToken == currentToken then
                 toastLabel.Visible = false
             end
@@ -151,7 +209,7 @@ function LobbyController.init()
         if not canSend("Ping") then
             return
         end
-        showToast("Sending request to server...")
+        showToast("Contacting the tower...")
         request:FireServer({ action = "Ping" })
         if panel then
             panel.Visible = false
@@ -162,39 +220,15 @@ function LobbyController.init()
         if not canSend(target) then
             return
         end
-        showToast("Checking " .. target .. "...")
+        showToast("Approaching " .. target .. "...")
         request:FireServer({ action = "Interact", target = target })
     end
 
     toastLabel, panel = createLobbyGui(sendPing)
 
-    task.spawn(function()
-        local lobby = Workspace:WaitForChild("Lobby", 30)
-        if not lobby then
-            warn("[LobbyController] Lobby folder not found")
-            return
-        end
-        local interactablesFolder = lobby:WaitForChild("Interactables", 10)
-        if not interactablesFolder then
-            warn("[LobbyController] Interactables folder not found")
-            return
-        end
-
-        for targetName, promptName in INTERACTABLES do
-            local part = interactablesFolder:FindFirstChild(targetName)
-            if part then
-                local prompt = part:FindFirstChild(promptName)
-                if prompt and prompt:IsA("ProximityPrompt") then
-                    prompt.Triggered:Connect(function()
-                        sendInteract(targetName)
-                    end)
-                end
-            end
-        end
-
-        print("[LobbyController] Interactable prompts connected")
-    end)
-
+    -- Use one prompt event source only. The previous implementation connected
+    -- both each Prompt.Triggered signal and PromptTriggeredService, duplicating
+    -- remote requests for a single player interaction.
     ProximityPromptService.PromptTriggered:Connect(function(prompt, playerWhoTriggered)
         if playerWhoTriggered ~= Players.LocalPlayer then
             return
@@ -211,7 +245,6 @@ function LobbyController.init()
     response.OnClientEvent:Connect(function(payload: unknown)
         if typeof(payload) == "string" then
             showToast(payload)
-            print("[LobbyController] Server response:", payload)
             return
         end
 
@@ -222,11 +255,10 @@ function LobbyController.init()
         local message = (payload :: any).message
         if typeof(message) == "string" then
             showToast(message)
-            print("[LobbyController] Server response:", message)
         end
     end)
 
-    print("[LobbyController] Ready")
+    print("[LobbyController] Ready (tower lobby HUD)")
 end
 
 return LobbyController
